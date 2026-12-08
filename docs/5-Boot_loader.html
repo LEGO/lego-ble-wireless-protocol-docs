@@ -1,0 +1,602 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. LEGO Bluetooth Hub Boot Loader Service &mdash; LEGO Wireless Protocol 3.1.00 Doc v3.1.00 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=bb2b4870" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=33b520c9"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. Appendix" href="6-Appendix.html" />
+    <link rel="prev" title="4. Buffering State Machine" href="4-Buffering.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            LEGO Wireless Protocol 3.1.00
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="1-Introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2-Advertising.html">2. Advertising</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3-GATT.html">3. LEGO Specific GATT Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4-Buffering.html">4. Buffering State Machine</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. LEGO Bluetooth Hub Boot Loader Service</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#lego-hub-boot-loader-service">5.1. LEGO Hub Boot Loader Service</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#lego-hub-boot-loader-characteristic">5.1.1. LEGO Hub Boot Loader Characteristic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-lego-hub-boot-loader-advertising-packet">5.1.2. The LEGO Hub Boot Loader Advertising Packet</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#flash-loader-functions-0x01">5.2. Flash Loader Functions [0x01]</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#flash-loader-functions-message-format">5.2.1. Flash Loader Functions Message Format</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#flash-loader-error-messages-0x05">5.3. Flash Loader Error Messages [0x05]</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#flash-loader-error-message-format">5.3.1. Flash Loader Error Message Format</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="6-Appendix.html">6. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">LEGO Wireless Protocol 3.1.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>LEGO Bluetooth Hub Boot Loader Service</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lego-bluetooth-hub-boot-loader-service">
+<h1><span class="section-number">5. </span>LEGO Bluetooth Hub Boot Loader Service<a class="headerlink" href="#lego-bluetooth-hub-boot-loader-service" title="Link to this heading"></a></h1>
+<section id="lego-hub-boot-loader-service">
+<h2><span class="section-number">5.1. </span>LEGO Hub Boot Loader Service<a class="headerlink" href="#lego-hub-boot-loader-service" title="Link to this heading"></a></h2>
+<p>The LEGO Bluetooth 3.X Hub Boot Loader Service contains the following service:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Service</p></th>
+<th class="head"><p>UUID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LEGO Hub Boot Loader Service</p></td>
+<td><p>0000<strong>1625</strong>-1212-EFDE-1623-785FEABCD123</p></td>
+</tr>
+</tbody>
+</table>
+<section id="lego-hub-boot-loader-characteristic">
+<h3><span class="section-number">5.1.1. </span>LEGO Hub Boot Loader Characteristic<a class="headerlink" href="#lego-hub-boot-loader-characteristic" title="Link to this heading"></a></h3>
+<p>Due to potential future limitations in future BLE chipsets, the LEGO Bluetooth 3.X Hub Boot Loader Service only contains one single characteristic:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Characteristic</p></th>
+<th class="head"><p>UUID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LEGO Hub Boot Loader Characteristic</p></td>
+<td><p>0000<strong>1626</strong>-1212-EFDE-1623-785FEABCD123</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>The &lt;1626&gt; LEGO Hub Boot Loader Characteristic Supported Properties</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Name</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Write with or without response</p></td>
+<td><p>Allows the user app to update the functional F/W
+of the HUB. Note not the Radio Stack or Bootloader
+F/W.</p></td>
+</tr>
+<tr class="row-even"><td><p>Notify</p></td>
+<td><p>Allows the server to use the Handle Value
+Notification ATT operation on this characteristic.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-lego-hub-boot-loader-advertising-packet">
+<h3><span class="section-number">5.1.2. </span>The LEGO Hub Boot Loader Advertising Packet<a class="headerlink" href="#the-lego-hub-boot-loader-advertising-packet" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="5"><p>Manufacturer Data in the Boot Loader Advertising packet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Name</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+<td><p><strong>Format</strong></p></td>
+<td><p><strong>Min</strong></p></td>
+<td><p><strong>Max</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Length</p></td>
+<td><p>Length of data</p></td>
+<td><p>Unit8</p></td>
+<td><p>0x09</p></td>
+<td><p>0x09</p></td>
+</tr>
+<tr class="row-even"><td><p>Data Type</p></td>
+<td><p>Manufacturer specific data to follow (0xFF)</p></td>
+<td><p>Uint8</p></td>
+<td><p>0xFF</p></td>
+<td><p>0xFF</p></td>
+</tr>
+<tr class="row-odd"><td><p>Manufacturer ID</p></td>
+<td><p>Manufacturer identifier (LEGO System A/S = 0x0397)</p></td>
+<td><p>Uint16</p></td>
+<td><p>0x0397</p></td>
+<td><p>0x0397</p></td>
+</tr>
+<tr class="row-even"><td><p>Flash Loader Version</p></td>
+<td><p>The Loader version is encoded as <a class="reference internal" href="3-GATT.html#ver-no"><span class="std std-ref">Version Number Encoding</span></a>.</p></td>
+<td><p>Sint32</p></td>
+<td><p>0</p></td>
+<td><p>SINT32_MAX</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="2-Advertising.html#sys-typ"><span class="std std-ref">System Type and Device Number</span></a></p></td>
+<td><p>Identifies the system type of the Hub</p></td>
+<td><p>Uint8</p></td>
+<td><p>0x00</p></td>
+<td><p>0xFF</p></td>
+</tr>
+<tr class="row-even"><td><p>Hub Kind</p></td>
+<td><p>Identifies the kind of Hub - see <a class="reference internal" href="2-Advertising.html#hub-knd"><span class="std std-ref">Device Capabilities (Hub Kind)</span></a> for
+more information.</p></td>
+<td><p>Uint8</p></td>
+<td><p>0x01</p></td>
+<td><p>0xFF</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="flash-loader-functions-0x01">
+<h2><span class="section-number">5.2. </span>Flash Loader Functions [0x01]<a class="headerlink" href="#flash-loader-functions-0x01" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="5"><p>Message Type - Flash Loader Functions [0x01]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Communication:</strong></p></td>
+<td colspan="4"><p>Downstream + Upstream.
+Upstream uses notifications. Notifications on as DEFAULT.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="10"><p><strong>Size:</strong></p></td>
+<td><p><strong>Sub Command</strong></p></td>
+<td><p><strong>Cmd Token</strong></p></td>
+<td><p><strong>Downstream</strong></p></td>
+<td><p><strong>Upstream</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Erase Flash</p></td>
+<td><p>0x11</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Program Flash</p></td>
+<td><p>0x22</p></td>
+<td><p>5 + bytes to
+program</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Start APP</p></td>
+<td><p>0x33</p></td>
+<td><p>4</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>Initiate Loader</p></td>
+<td><p>0x44</p></td>
+<td><p>8</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>Get Info</p></td>
+<td><p>0x55</p></td>
+<td><p>4</p></td>
+<td><p>17</p></td>
+</tr>
+<tr class="row-odd"><td><p>Get Variant ID</p></td>
+<td><p>0x56</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>Get Checksum</p></td>
+<td><p>0x66</p></td>
+<td><p>4</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>Get FLASH State</p></td>
+<td><p>0x77</p></td>
+<td><p>4</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>Disconnect Device</p></td>
+<td><p>0x88</p></td>
+<td><p>4</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td rowspan="9"><p><strong>Description:</strong></p></td>
+<td><p>Erase Flash</p></td>
+<td colspan="3"><p>The Flash Loader normally should start erase
+the FLASH. This command needs NO further
+parameters - the H/W size etc. are known by
+the Flash Loader F/W.</p></td>
+</tr>
+<tr class="row-even"><td><p>Program Flash</p></td>
+<td colspan="3"><p>Programs n-bytes [Uint8] at address
+0xaaaa aaaa [Uint32].</p></td>
+</tr>
+<tr class="row-odd"><td><p>Start APP</p></td>
+<td colspan="3"><p>As it says :-)</p></td>
+</tr>
+<tr class="row-even"><td><p>Initiate Loader</p></td>
+<td colspan="3"><p>Telling the Flash Loader F/W, how many bytes
+in image. Implicite the command also clears
+the CheckSum.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Get Info</p></td>
+<td colspan="3"><p>By using Get Info, the user can decide Total
+Length of Flash, Flash Loader F/W version
+and the H/W Reference ID.</p></td>
+</tr>
+<tr class="row-even"><td><p>Get Variant ID</p></td>
+<td colspan="3"><p>Get the system variant 0-255 - normally 0
+isn’t returned by earlier FW which by
+implication means it is a variant 0.
+Returning a command not recognised error
+with a command id of 0x56 also marks the HW
+as a variant 0. (see below)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Get Checksum</p></td>
+<td colspan="3"><p>Returns the CheckSum - also on the fly.</p></td>
+</tr>
+<tr class="row-even"><td><p>Get FLASH State</p></td>
+<td colspan="3"><p>Get the Protection Level of the FLASH.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Disconnect Device</p></td>
+<td colspan="3"><p>Command used for disconnection the device.
+When disconnected, the device starts
+advertising. If NO (re-)connection done
+before end of the advertising period, the
+device will shut down.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="flash-loader-functions-message-format">
+<h3><span class="section-number">5.2.1. </span>Flash Loader Functions Message Format<a class="headerlink" href="#flash-loader-functions-message-format" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="5"><p>Flash Loader Functions Message Format</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Name</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+<td><p><strong>Format</strong></p></td>
+<td><p><strong>Min</strong></p></td>
+<td><p><strong>Max</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sub Commands</p></td>
+<td><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>0x11</p></td>
+<td><p>Erase Flash</p></td>
+</tr>
+<tr class="row-even"><td><p>0x22</p></td>
+<td><p>Program Flash</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x33</p></td>
+<td><p>Start APP</p></td>
+</tr>
+<tr class="row-even"><td><p>0x44</p></td>
+<td><p>Initiate Loader</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x55</p></td>
+<td><p>Get Info</p></td>
+</tr>
+<tr class="row-even"><td><p>0x56</p></td>
+<td><p>Get Variant ID</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x66</p></td>
+<td><p>Get CheckSum</p></td>
+</tr>
+<tr class="row-even"><td><p>0x77</p></td>
+<td><p>Get FLASH State</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x88</p></td>
+<td><p>Disconnect Device</p></td>
+</tr>
+</tbody>
+</table>
+</td>
+<td><p>UInt8</p></td>
+<td><p>0x11</p></td>
+<td><p>0x88</p></td>
+</tr>
+<tr class="row-even"><td colspan="5"><p><strong>Return type and size If Sub Command == 0x11 “Erase Flash”</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Return value</p></td>
+<td><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Cmd OK - FLASH erased:</p></td>
+<td><p>0x00</p></td>
+</tr>
+<tr class="row-even"><td><p>Error:</p></td>
+<td><p>0xFF</p></td>
+</tr>
+</tbody>
+</table>
+</td>
+<td><p>UInt8</p></td>
+<td><p>0x00</p></td>
+<td><p>0xFF</p></td>
+</tr>
+<tr class="row-even"><td colspan="5"><p><strong>Return type and size If Sub Command == 0x22 “Program Flash”</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Returned
+values</p></td>
+<td><p>CheckSum:</p>
+<p>ByteCounts:</p>
+</td>
+<td><p>Uint8</p>
+<p>Uint32</p>
+</td>
+<td><p>N/A</p>
+<p>0x01</p>
+</td>
+<td><p>N/A</p>
+<p>N/A</p>
+</td>
+</tr>
+<tr class="row-even"><td colspan="5"><p><strong>Return type and size If Sub Command == 0x33 “Start App”</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Return value</p></td>
+<td><p>NO RETURN VALUE - booting</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td colspan="5"><p><strong>Return type and size If Sub Command == 0x44 “Initiate Loader”</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Return value</p></td>
+<td><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Cmd OK - Init Success</p></td>
+<td><p>0x00</p></td>
+</tr>
+<tr class="row-even"><td><p>Error - Byte count out
+of range:</p></td>
+<td><p>0xFF</p></td>
+</tr>
+</tbody>
+</table>
+<p>Checksum implicit reset.</p>
+</td>
+<td><p>Uint8</p></td>
+<td><p>0x00</p></td>
+<td><p>0xFF</p></td>
+</tr>
+<tr class="row-even"><td colspan="5"><p><strong>Return type and size If Sub Command == 0x55 “Get Info”</strong></p></td>
+</tr>
+<tr class="row-odd"><td rowspan="4"><p>Return value</p></td>
+<td><p>Flash Loader Version: <a class="reference internal" href="3-GATT.html#ver-no"><span class="std std-ref">Version Number Encoding</span></a></p></td>
+<td><p>SInt32</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>Flash Start Address (LSB):</p></td>
+<td><p>UInt32</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>Flash End Address (MSB):</p></td>
+<td><p>UInt32</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>The System Type ID for this H/W:</p></td>
+<td><p>UInt8</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td colspan="5"><p><strong>Return type and size If Sub Command == 0x56 “Get Variant ID”</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Return value</p></td>
+<td><p>Variant of the same element:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>01</p></td>
+<td><p>Variant detected</p></td>
+</tr>
+</tbody>
+</table>
+</td>
+<td><p>UInt8</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td colspan="5"><p><strong>Return type and size If Sub Command == 0x66 “Get CheckSum”</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Return value</p></td>
+<td><p>Checksum:</p>
+<p>See <a class="reference internal" href="3-GATT.html#chk-sum"><span class="std std-ref">Checksum Calculation</span></a></p>
+</td>
+<td><p>UInt8</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td colspan="5"><p><strong>Return type and size If Sub Command == 0x77 “Get FLASH State”</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Return value</p></td>
+<td><p>FLASH State
+Protection Level:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>00</p></td>
+<td><p>No Protection</p></td>
+</tr>
+<tr class="row-even"><td><p>01</p></td>
+<td><p>Level 1 protection</p></td>
+</tr>
+<tr class="row-odd"><td><p>02</p></td>
+<td><p>Level 2 protection</p></td>
+</tr>
+</tbody>
+</table>
+</td>
+<td><p>Uint8</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="flash-loader-error-messages-0x05">
+<h2><span class="section-number">5.3. </span>Flash Loader Error Messages [0x05]<a class="headerlink" href="#flash-loader-error-messages-0x05" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>Message Type - Flash Loader Error Messages [0x05]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Communication:</strong></p></td>
+<td><p>Upstream.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Size:</strong></p></td>
+<td><p>5 Bytes</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description:</strong></p></td>
+<td><p>Generic Flash Loader Error message. Error type and number - see below.
+Errors includes the command ID which introduces the error.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="flash-loader-error-message-format">
+<h3><span class="section-number">5.3.1. </span>Flash Loader Error Message Format<a class="headerlink" href="#flash-loader-error-message-format" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="5"><p>Flash Loader Error Message Format</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Name</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+<td><p><strong>Format</strong></p></td>
+<td><p><strong>Min</strong></p></td>
+<td><p><strong>Max</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Common Header</p></td>
+<td><p>See <a class="reference internal" href="3-GATT.html#common-header-description"><span class="std std-ref">Common Message Header</span></a></p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>Message Type</p></td>
+<td><p>Command (Message Type) see the definitions in this document.</p></td>
+<td><p>Uint8</p></td>
+<td><p>0x01</p></td>
+<td><p>0xFF</p></td>
+</tr>
+<tr class="row-odd"><td><p>Error Type</p></td>
+<td><p>0x05 = Command NOT recognized (The ONLY
+Error type implemented in FLASH Loader)</p></td>
+<td><p>Uint8</p></td>
+<td><p>0x05</p></td>
+<td><p>0x05</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="4-Buffering.html" class="btn btn-neutral float-left" title="4. Buffering State Machine" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="6-Appendix.html" class="btn btn-neutral float-right" title="6. Appendix" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2018-2026, LEGO System A/S.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

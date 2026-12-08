@@ -1,0 +1,1163 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Appendix &mdash; LEGO Wireless Protocol 3.1.00 Doc v3.1.00 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=bb2b4870" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=33b520c9"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="5. LEGO Bluetooth Hub Boot Loader Service" href="5-Boot_loader.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            LEGO Wireless Protocol 3.1.00
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="1-Introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2-Advertising.html">2. Advertising</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3-GATT.html">3. LEGO Specific GATT Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4-Buffering.html">4. Buffering State Machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5-Boot_loader.html">5. LEGO Bluetooth Hub Boot Loader Service</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Appendix</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#encoding-of-writedirectmodedata-0x81-0x51">6.1. Encoding of WriteDirectModeData [0x81, 0x51]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#encoding-of-writedirect-0x81-0x50">6.2. Encoding of WriteDirect [0x81, 0x50]</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#encoding-of-the-prolog-part-of-the-command-decoration-is">6.2.1. Encoding of the prolog part of the command decoration is:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#write-direct-example-zeroset-the-sensor-attached-to-port-id">6.2.2. Write Direct Example - Zeroset the “sensor” attached to [Port ID]:</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#hardware-network-functionallity">6.3. Hardware Network functionallity</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#first-time-use-of-a-h-w-network-with-only-one-hub-central-and-one-handset-peripheral-e-g-a-remote-controlled-train">6.3.1. First time use of a H/W Network with only one Hub (Central) and one Handset (Peripheral) (e.g. A remote controlled train):</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hardware-network-glossary">6.3.2. Hardware Network Glossary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#families-colors-function-and-control-path-addressing">6.3.3. Families/Colors (Function and control path addressing):</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network-and-family">6.3.4. NetWork and Family</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#user-feedback-ui">6.3.5. User feedback (UI)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#family-automatically-assigned-in-the-connection-process">6.3.6. Family automatically assigned in the connection process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#assignment-of-roles">6.3.7. Assignment of roles:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#assignment-of-common-network-id">6.3.8. Assignment of common NetWork ID:</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#connection">6.4. Connection:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#connection-examples">6.5. Connection examples:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#connection-example-1">6.5.1. Connection example 1:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connection-example-2">6.5.2. Connection example 2:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connection-example-3">6.5.3. Connection example 3:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connection-example-4">6.5.4. Connection example 4:</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#lwp-networks-using-a-smartdevice-computer">6.6. LWP networks using a SmartDevice/computer:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#definition-of-network-using-smartdevice">6.6.1. Definition of network using SmartDevice:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#simple-c-example-of-connection-to-a-smartdevice-running-windows-10">6.6.2. Simple C# example of connection to a SmartDevice running Windows 10:</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sequence-diagrams">6.7. Sequence Diagrams</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#connection-info">6.7.1. Connection Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#combined-mode">6.7.2. Combined Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#port-synchronization">6.7.3. Port Synchronization</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">LEGO Wireless Protocol 3.1.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">6. </span>Appendix</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="appendix">
+<h1><span class="section-number">6. </span>Appendix<a class="headerlink" href="#appendix" title="Link to this heading"></a></h1>
+<section id="encoding-of-writedirectmodedata-0x81-0x51">
+<span id="enc-wdm"></span><h2><span class="section-number">6.1. </span>Encoding of WriteDirectModeData [0x81, 0x51]<a class="headerlink" href="#encoding-of-writedirectmodedata-0x81-0x51" title="Link to this heading"></a></h2>
+<p>Commands needed for a certain mode setup are encoded using the Output Command 0x81 Sub Command 0x51 “WriteDirectModeData”.</p>
+<p>These commands are shown and encoded as shown in the example below:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="4"><p>Output Command 0x81 - TILT Sub Command</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Sub Command</strong></p></td>
+<td><p><strong>Value</strong></p></td>
+<td><p><strong>Parameter Description</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>TiltImpactPreset(PresetValue)</p></td>
+<td><p>N/A</p></td>
+<td><p>PresetValue: [Int32]
+PresetValue [0..MAX_INT32]</p></td>
+<td><p>(P)Resets the Mode 3 ImpactCounts.</p>
+<p>Encoded through <a class="reference internal" href="3-GATT.html#wr-dmd"><span class="std std-ref">WriteDirectModeData</span></a></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>TiltConfigOrientation(Orientation)</p></td>
+<td><p>N/A</p></td>
+<td><p>Orientation: [Int8]
+Orientation [0-6]</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>0</p></td>
+<td><p>Bottom (Default/Normal)</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Front</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Back</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Left</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Right</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Top</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Use actual as “Bottom reference”</p></td>
+</tr>
+</tbody>
+</table>
+</td>
+<td><p>Set the default bottom side
+(orientation) - mode 5.</p>
+<p>Encoded through <a class="reference internal" href="3-GATT.html#wr-dmd"><span class="std std-ref">WriteDirectModeData</span></a></p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>TiltConfigImpact(ImpactThreshold
+, BumpHoldoff)</p></td>
+<td><p>N/A</p></td>
+<td><p>ImpactThreshold: [Int8]
+ImpactThreshold [0-127]</p>
+<p>BumpHoldoff: [Int8]
+1..127] 10th of ms</p>
+</td>
+<td><p>Sets the Impact size for a BUMP - mode 6.</p>
+<p>Sets the minimum Holdoff time between
+individual impacts (Bumps).</p>
+<p>The HoldOff can be set between 10 ms.
+and 1.27 Sec.</p>
+<p>Encoded through <a class="reference internal" href="3-GATT.html#wr-dmd"><span class="std std-ref">WriteDirectModeData</span></a></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The prolog part of the command decoration is:</strong></p>
+<ul class="simple">
+<li><p>Common Header (See description at <a class="reference internal" href="3-GATT.html#common-header-description"><span class="std std-ref">Common Message Header</span></a>).</p></li>
+<li><p>Startup and Completion information (See description at <a class="reference internal" href="3-GATT.html#st-comp"><span class="std std-ref">Startup and Completion Information</span></a>)</p></li>
+<li><p>WriteDirectModeData (0x51)</p></li>
+<li><p>Mode</p></li>
+<li><p>The rest of the message is the Mode specific payload.</p></li>
+</ul>
+<p>E.g.</p>
+<p>Set RGB LED into RGB mode (0x01) and set the R = 0x30, G = 0x47, B = 0x55:</p>
+<p>Port ID, <a class="reference internal" href="3-GATT.html#st-comp"><span class="std std-ref">Startup and Completion Information</span></a> , 0x51, 0x01, 0x30, 0x47, 0x55</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>(P)RESET ENCODER Command encoded as WriteDirectModeData (Cmd 0x81, Sub Cmd 0x51)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>WriteModeData Commands</strong></p></td>
+<td><p><strong>Encoding</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>PresetEncoder(Value)</p>
+<p>Mode 2</p>
+</td>
+<td><p>Port ID, <a class="reference internal" href="3-GATT.html#st-comp"><span class="std std-ref">Startup and Completion Information</span></a>,
+0x51, 0x02, val0, val1, val2, val3</p>
+<p><strong>REMEMBER:</strong> val0-val3 parts of int 32</p>
+</td>
+<td><p>Write direct to Position property in sensor.
+I.e. a value of 0 (zero) equals reset.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>MOTOR/OUTPUT Commands encoded as WriteDirectModeData (Cmd 0x81, Sub Cmd 0x51)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>WriteModeData Commands</strong></p></td>
+<td><p><strong>Encoding</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>StartPower (Power)</p>
+<p>Mode 0</p>
+</td>
+<td><p>Port ID, <a class="reference internal" href="3-GATT.html#st-comp"><span class="std std-ref">Startup and Completion Information</span></a>,
+0x51, 0x00, Power</p></td>
+<td><p>Set port into adjustable PWM output using the param
+Power. No Speed regulation applied.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>RGB Commands encoded as WriteDirectModeData (Cmd 0x81, Sub Cmd 0x51)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>WriteModeData Commands</strong></p></td>
+<td><p><strong>Encoding</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>SetRgbColorNo(ColorNo)</p>
+<p>Mode 0</p>
+</td>
+<td><p>Port ID, <a class="reference internal" href="3-GATT.html#st-comp"><span class="std std-ref">Startup and Completion Information</span></a>,
+0x51, 0x00, ColorNo</p></td>
+<td><p>Set the RGB LED to ColorNo or presets the
+ColorNo for later mode (0x00).</p></td>
+</tr>
+<tr class="row-even"><td><p>SetRgbColors(RedColor,
+GreenColor, BlueColor)</p>
+<p>Mode 1</p>
+</td>
+<td><p>Port ID, <a class="reference internal" href="3-GATT.html#st-comp"><span class="std std-ref">Startup and Completion Information</span></a>,
+0x51, 0x01, R, G, B</p></td>
+<td><p>Set the RGB LED to Colors for instant Colors
+(if RGB already in mode 1) <sup>[M]</sup> .</p></td>
+</tr>
+</tbody>
+</table>
+<p><sup>[M]</sup>  Remark! Some sensors can be preset in a mode different from the actual used but this behavior depends of the sensors, the modes and
+the internal properties. E.g. the RGB uses RGB settings in mode 1, but also uses the internal properties in making the numbered colors in mode 0.
+If e.g. a RGB sensor is in mode 0 and color 5 shown, and a WriteDirectModeData is used to set RGB values to 00,33,00 (direct to mode 1). Then a later
+switching to mode 1 will NOT set the 00,33,00, but show a turned off RGB. Remember the internal properties are used in both modes. Some sensor can be
+preset/reset in modes different from actual, but the user must check the information and behavior for the specific sensor.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>TILT Commands encoded as WriteDirectModeData (Cmd 0x81, Sub Cmd 0x51)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>WriteModeData Commands</strong></p></td>
+<td><p><strong>Encoding</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>TiltImpactPreset(PresetValue)</p>
+<p>Mode 3</p>
+</td>
+<td><p>Port ID, <a class="reference internal" href="3-GATT.html#st-comp"><span class="std std-ref">Startup and Completion Information</span></a>,
+0x51, 0x03, PresetValue</p></td>
+<td><p>Set the Tilt into TiltImpactCount mode (0x03)
+and change (preset) the value to PresetValue.</p></td>
+</tr>
+<tr class="row-even"><td><p>TiltConfigOrientation(Orientation)</p>
+<p>Mode 5</p>
+</td>
+<td><p>Port ID, <a class="reference internal" href="3-GATT.html#st-comp"><span class="std std-ref">Startup and Completion Information</span></a>,
+0x51, 0x05, Orientation</p></td>
+<td><p>Set the Tilt into TiltOrientation mode (0x05)
+and set the Orientation value to Orientation</p></td>
+</tr>
+<tr class="row-odd"><td><p>TiltConfigImpact(ImpactThreshold, BumpHoldOff)</p>
+<p>Mode 6</p>
+</td>
+<td><p>Port ID, <a class="reference internal" href="3-GATT.html#st-comp"><span class="std std-ref">Startup and Completion Information</span></a>,
+0x51, 0x06, ImpactThreshold, BumpHoldoff</p></td>
+<td><p>Setup Tilt ImpactThreshold and BumpHoldoff by
+entering mode 6 and use the payload
+ImpactThreshold and BumpHoldoff.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="encoding-of-writedirect-0x81-0x50">
+<h2><span class="section-number">6.2. </span>Encoding of WriteDirect [0x81, 0x50]<a class="headerlink" href="#encoding-of-writedirect-0x81-0x50" title="Link to this heading"></a></h2>
+<p>To gain direct access to H/W components the user can use the WriteDirect Command. The command is a type of feed through.
+So for sending communication out to a LPF2 wired device, the user needs to add some decoration (CheckSum etc.) to the command packet.</p>
+<p>These commands are shown and marked in the main document as shown in the example below:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="4"><p>Output Command 0x81 - HARDWARE RESET Sub Command</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Sub Command</strong></p></td>
+<td><p><strong>Value</strong></p></td>
+<td><p><strong>Parameter Description</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>GenericZeroSetHardware()</p></td>
+<td><p>N/A</p></td>
+<td><p>Resets or zerosets the H/W
+component attached to the Port ID</p></td>
+<td><p>Transmits the universal 0x11
+token to the addressed H/W.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Encoded</span> <span class="pre">through</span> <span class="pre">WriteDirect</span></code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<section id="encoding-of-the-prolog-part-of-the-command-decoration-is">
+<h3><span class="section-number">6.2.1. </span>Encoding of the prolog part of the command decoration is:<a class="headerlink" href="#encoding-of-the-prolog-part-of-the-command-decoration-is" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Common Header (See <a class="reference internal" href="3-GATT.html#common-header-description"><span class="std std-ref">Common Message Header</span></a>).</p></li>
+<li><p>Startup and Completion information (See description at <a class="reference internal" href="3-GATT.html#st-comp"><span class="std std-ref">Startup and Completion Information</span></a>)</p></li>
+<li><p>WriteDirect (0x50)</p></li>
+<li><p>The rest of the message is the Command specific payload.</p></li>
+<li><p>Checksum - See <a class="reference internal" href="3-GATT.html#chk-sum"><span class="std std-ref">Checksum Calculation</span></a></p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p><strong>GENERIC RESET/ZEROSET Command encoded as DirectWrite (Cmd 0x81, Sub Cmd 0x50)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>WriteDirect Commands</strong></p></td>
+<td><p><strong>Encoding</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GenericZeroSetHardware()</strong></p></td>
+<td><p>Port ID, Startup and Completion information,
+0x50, 0x44, 0x11, 0xAA</p></td>
+<td><p>Send a Reset/zeroset to the device connected to
+the port specified by the Port ID</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="write-direct-example-zeroset-the-sensor-attached-to-port-id">
+<h3><span class="section-number">6.2.2. </span>Write Direct Example - Zeroset the “sensor” attached to [Port ID]:<a class="headerlink" href="#write-direct-example-zeroset-the-sensor-attached-to-port-id" title="Link to this heading"></a></h3>
+<p>Zeroset the “sensor” attached to [Port ID]</p>
+<p>RESET = 0x11</p>
+<p>Port ID, Startup and Completion information, 0x50, 0x44, RESET, 0xAA</p>
+</section>
+</section>
+<section id="hardware-network-functionallity">
+<h2><span class="section-number">6.3. </span>Hardware Network functionallity<a class="headerlink" href="#hardware-network-functionallity" title="Link to this heading"></a></h2>
+<p>When LWP Hardware units are connected together without the use of a SmartDevice (e.g. IPad), we use the term HardWare
+Network. The Central and/or Peripheral role are all done inside LWP units. The commands and feedbacks (user interface)
+are all done by using the green Connection Button and the RGB colored Connection LED. The Network can be populated with
+up to 1 Central and 5 units in the Peripheral Role. One of the Peripherals (and the first connected to the Central) must
+be a unit with R/C capabilities. No network can be established without a R/C type of unit.</p>
+<section id="first-time-use-of-a-h-w-network-with-only-one-hub-central-and-one-handset-peripheral-e-g-a-remote-controlled-train">
+<h3><span class="section-number">6.3.1. </span>First time use of a H/W Network with only one Hub (Central) and one Handset (Peripheral) (e.g. A remote controlled train):<a class="headerlink" href="#first-time-use-of-a-h-w-network-with-only-one-hub-central-and-one-handset-peripheral-e-g-a-remote-controlled-train" title="Link to this heading"></a></h3>
+<p>The example below shows how a minimum Hardware Network between a Hub (Central) and a Handset (Peripheral) is established. This is
+the very first user experience when connecting e.g. a Train Hub and a Handset. Both elements are either new from manufacture or has
+had their Last Network ID and Family set to the default (0x00/Green). When both units have equal Network IDs they will auto-connect.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Initial powerup and connection of 2 units with equal Network IDs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><img alt="_images/Train_First_Connect_001.png" src="_images/Train_First_Connect_001.png" />
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p><strong>Protocol transmissions</strong></p></td>
+<td><p><strong>Protocol Commands</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>The user presses both connection buttons
+shortly. This powers up both units and they
+start advertising.
+<a class="reference internal" href="#ui-feedb"><span class="std std-ref">User feedback (UI)</span></a> explained below.</p></td>
+<td><p>The Hub can be both Central and Peripheral
+and switches between both roles.
+Both are sending button pressed information
+in the advertising packet.</p></td>
+<td><p>BLE Advertising packets with connection
+button state placed in <a class="reference internal" href="2-Advertising.html#xff-dat"><span class="std std-ref">The Manufacturer Data</span></a>
+section of the packet.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hardware-network-glossary">
+<span id="hw-gl"></span><h3><span class="section-number">6.3.2. </span>Hardware Network Glossary<a class="headerlink" href="#hardware-network-glossary" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RSSI limited connection
+(distance)</p></td>
+<td><p>In the simple mode of connection the RSSI value is used so
+connection is only established between units having a
+distance less than 0.25 meters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Manufacturer RESET
+(zeroed)</p></td>
+<td><p>The unit has been RESET by user or just arrived from
+manufacturer.</p></td>
+</tr>
+<tr class="row-even"><td><p>Pulse stretching (windowed connection)</p></td>
+<td><p>A bit set in the Advertising Packet giving the units more
+time to connect. This feature only works on units within
+the RSSI limit (distance)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Windowed Time</p></td>
+<td><p>Time window where auto-connect can occur. User short
+presses the 2 buttons within 1.5 sec. (pulse stretched
+time).</p></td>
+</tr>
+<tr class="row-even"><td><p>Short press</p></td>
+<td><p>Fast user press (&lt; 0.5 sec.). Used for powerup and Family
+Request.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Overlapped connection</p></td>
+<td><p>After the windowed period of time, the user can force a
+connection by pressing (long press) 2 connection buttons
+in the Network. Buttons pressed and held in an overlapped
+period of time</p></td>
+</tr>
+<tr class="row-even"><td><p>Family (color)</p></td>
+<td><p>Used for addressing control flow. I.e. one handset can
+reach/control more output units by addressing specific
+Families. Units having different Families allows the user
+to switch between units. Changing Families on output units
+allows the user to control specific outputs. By setting
+the same Family on more output devices, the user is able
+to control more outputs in parallel.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="families-colors-function-and-control-path-addressing">
+<h3><span class="section-number">6.3.3. </span>Families/Colors (Function and control path addressing):<a class="headerlink" href="#families-colors-function-and-control-path-addressing" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>Family/Color change order when selected on a HUB</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><img alt="_images/Family_Change_Order_001.png" src="_images/Family_Change_Order_001.png" />
+</td>
+<td><p>On a connected HUB (Central Role) the user can setup families (Colors)
+as shown to the left. The user can the address the HUB using the
+connection button on any connected R/C to choose (address) the family
+of any connected HUB in this network.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="network-and-family">
+<span id="nw-fam"></span><h3><span class="section-number">6.3.4. </span>NetWork and Family<a class="headerlink" href="#network-and-family" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>Resetting the Known Network and Families on a HUB (Central Unit)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><img alt="_images/Train_Press_From_Off_Into_Purple_00y.png" src="_images/Train_Press_From_Off_Into_Purple_00y.png" />
+</td>
+<td><p>To clear (reset) the table of previous Network ID and/or Family, the
+user must do this from powered down. The user should powerup the
+device by pressing and KEEP pressing the connection button until the
+LED flashes PURPLE. As soon as the purple color is shown, the internal
+tables have been cleared (reset) and the user can release the pressed
+button. The HUB will then do standard advertising.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="user-feedback-ui">
+<span id="ui-feedb"></span><h3><span class="section-number">6.3.5. </span>User feedback (UI)<a class="headerlink" href="#user-feedback-ui" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>User feedback when advertising and connecting a LWP unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><img alt="_images/Train_First_Connect_003.png" src="_images/Train_First_Connect_003.png" />
+</td>
+<td><ul class="simple">
+<li><p>From off, the LWP unit is powered on by a short press on the green
+connection button.</p></li>
+<li><p>As soon as the unit is powered up it automatically starts to
+advertise using a flashing white LED to indicate this state.</p></li>
+<li><p>When the unit has made a connection it will have a solid color
+here it is a connection to a green family.</p></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="family-automatically-assigned-in-the-connection-process">
+<span id="auto-f"></span><h3><span class="section-number">6.3.6. </span>Family automatically assigned in the connection process<a class="headerlink" href="#family-automatically-assigned-in-the-connection-process" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Rules for assigning family when connecting units (Role dependent assignment)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td rowspan="2"><p>Family Assignment of an unconnected <strong>Remote</strong>
+when joining a NetWork.</p></td>
+<td><p>If the already connected NetWork unit that is
+pressed is a <strong>Remote</strong> type of NetWork unit.</p></td>
+<td><p>The new incoming <strong>Remote</strong> will be assigned
+the lowest used Family in the NetWork.</p></td>
+</tr>
+<tr class="row-odd"><td><p>If the already connected NetWork unit that is
+pressed is a <strong>Hub</strong> type of NetWork unit.</p></td>
+<td><p>The new incoming <strong>Remote</strong> will be assigned
+the lowest family used by the connected Hub.</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>Family Assignment of an unconnected <strong>Hub</strong>
+when joining a NetWork.</p></td>
+<td><p>If the already connected NetWork unit that is
+pressed is a <strong>Remote</strong> type of NetWork unit.</p></td>
+<td><p>The new incoming <strong>Hub</strong> will be assigned the
+Family of the Remote.</p></td>
+</tr>
+<tr class="row-odd"><td><p>If the already connected NetWork unit that is
+pressed is a <strong>Hub</strong> type of NetWork unit.</p></td>
+<td><p>The new incoming <strong>Remote</strong> will be assigned
+the lowest family (1) i.e. Green.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="assignment-of-roles">
+<h3><span class="section-number">6.3.7. </span>Assignment of roles:<a class="headerlink" href="#assignment-of-roles" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="6"><p>BLE Rules for connecting units with different capabilities (Mode Roles) seen from the entering unit itself (“I will become…”)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Capabilities of the other unit:</strong></p></td>
+<td><p><strong>NONE</strong></p></td>
+<td><p><strong>PERIPHERAL</strong></p></td>
+<td><p><strong>CENTRAL</strong></p></td>
+<td><p><strong>BOTH ROLES</strong></p></td>
+<td><p><strong>My capabilities:</strong></p></td>
+</tr>
+<tr class="row-odd"><td rowspan="4"></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p><strong>NONE</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>Peripheral</p></td>
+<td><p>Peripheral</p></td>
+<td><p><strong>PERIPHERAL</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Central</p></td>
+<td><p>Central</p></td>
+<td><p>N/A</p></td>
+<td><p>Central</p></td>
+<td><p><strong>CENTRAL</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Central</p></td>
+<td><p>Central</p></td>
+<td><p>Peripheral</p></td>
+<td><p>Both</p></td>
+<td><p><strong>BOTH ROLES</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>In case of “BOTH ROLES” the unit with the lowest MAC (BT)ADDRESS must be assigned the CENTRAL role.</p>
+</div>
+</section>
+<section id="assignment-of-common-network-id">
+<h3><span class="section-number">6.3.8. </span>Assignment of common NetWork ID:<a class="headerlink" href="#assignment-of-common-network-id" title="Link to this heading"></a></h3>
+<p>Seen from the Central Role unit the assignment and use of NetWork IDs is depending of the rules describe in the table below.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="7"><p>BLE Rules for assigning a common NetWork ID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td rowspan="2"><p><strong>STATUS of the other unit:</strong></p></td>
+<td colspan="3"><p><strong>NOT CONNECTED</strong></p></td>
+<td colspan="2"><p><strong>CONNECTED</strong></p></td>
+<td rowspan="2"><p><strong>MY STATUS:</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>NO_NETWORK</strong></p></td>
+<td><p><strong>SAME_NETWORK</strong></p></td>
+<td><p><strong>DIFFERENT_NETWORK</strong></p></td>
+<td><p><strong>SAME_NETWORK</strong></p></td>
+<td><p><strong>DIFFERENT_NETWORK</strong></p></td>
+</tr>
+<tr class="row-even"><td rowspan="3"></td>
+<td><p>NEW_NETWORK</p></td>
+<td><p>NEW_NETWORK</p></td>
+<td><p>YOUR_NETWORK</p></td>
+<td><p>0</p></td>
+<td><p>YOUR_NETWORK</p></td>
+<td><p><strong>NO_NETWORK</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>MY_NETWORK</p></td>
+<td><p>MY_NETWORK</p></td>
+<td><p>NEW_NETWORK</p></td>
+<td><p>MY_NETWORK</p></td>
+<td><p>YOUR_NETWORK</p></td>
+<td><p><strong>NOT_CONNECTED</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>MY_NETWORK</p></td>
+<td><p>MY_NETWORK</p></td>
+<td><p>MY_NETWORK</p></td>
+<td><p>MY_NETWORK</p></td>
+<td><p>NEW_NETWORK</p></td>
+<td><p><strong>CONNECTED</strong></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="connection">
+<h2><span class="section-number">6.4. </span>Connection:<a class="headerlink" href="#connection" title="Link to this heading"></a></h2>
+<p>The connection uses RSSI to reduce the “Hi-Jacking” of other LWP units in the room.
+So the user should always have the units next to each other, when he/she wants to do
+changes to a network. All changes should be within a “private” zone.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The auto connect will only be done at longer distances (low RSSI), if the NetWork ID (address) equals.
+A “Thumb of Rule” everything which can/will make or change LWP NetWork is limited to be done
+inside the RSSI “private” zone.</p>
+</div>
+</section>
+<section id="connection-examples">
+<h2><span class="section-number">6.5. </span>Connection examples:<a class="headerlink" href="#connection-examples" title="Link to this heading"></a></h2>
+<section id="connection-example-1">
+<h3><span class="section-number">6.5.1. </span>Connection example 1:<a class="headerlink" href="#connection-example-1" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>Connection example 1 (“Windoved connection”):</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="2"><p>The following is the most used kind of connection type. The connection described here is the one used for simple remote controlled
+models (without a smart device or a larger network with a higher number of in-/outputs). The below described user interaction is
+also known as the “Christmas 1’st play scenario”.</p></td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/Train_First_Connect_001.png" src="_images/Train_First_Connect_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>Clean units (new from manufacturer or RESET by user). See <a class="reference internal" href="#nw-fam"><span class="std std-ref">NetWork and Family</span></a> for how to
+erase the persistent data.</p></li>
+<li><p>Units within RSSI range (&lt; 0.25 meters).</p></li>
+<li><p>Short Press on both HUB and R/C within &lt; 1.5 sec. (Power on). See <a class="reference internal" href="#hw-gl"><span class="std std-ref">Hardware Network Glossary</span></a> for
+further info.</p></li>
+<li><p>The units auto connects (“windowed” connection).</p></li>
+<li><p>Network ID added to both and default family set (Green).</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td colspan="2"><div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>If the user makes the short press outside the “windowed” connection time, the units will NOT connect.</p></li>
+<li><p>Units with different Network IDs will also connect if their connection button are short pressed (powered up) within the
+window period of time (1.5 sec).</p></li>
+</ul>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="connection-example-2">
+<h3><span class="section-number">6.5.2. </span>Connection example 2:<a class="headerlink" href="#connection-example-2" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>Connection example 2 (“Overlapped button press”):</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="2"><p>Using 2 units (one HUB and one peripheral (R/C)). Both have previously been used in another Networks (Network IDs different). So we
+will make a forced connection (user selected connection) using the “Overlapped button press and timing”.</p></td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/example_2_RC_001.png" src="_images/example_2_RC_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>Short press one of the units (Power on).</p></li>
+<li><p>Wait 2 sec. (So the auto connection is supressed).</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><img alt="_images/example_2_HUB_001.png" src="_images/example_2_HUB_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>Short press the other unit (Power on).</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/example_2_BOTH_001.png" src="_images/example_2_BOTH_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>Now press buttons on both units. (Connection LED flashes with short white flashes
+inbetween the normal color).</p></li>
+<li><p>Keep both pressed until both has the same color (family) i.e connected.</p></li>
+<li><p>Both units get a new Network address.</p></li>
+<li><p>Family is selected as the last one used by the HUB.</p></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="connection-example-3">
+<h3><span class="section-number">6.5.3. </span>Connection example 3:<a class="headerlink" href="#connection-example-3" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>Auto connection example 3 (“Known Network ID”):</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="2"><p>Two units a HUB and a R/C will auto connect if they have previously been used the same network (The Network IDs equals). The auto
+connect will take place even outside the normal RSSI range (no RSSI filtering). The only restriction is a short press on both
+connection buttons within the standard advertising period of time.</p></td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/example_3_HUB_001.png" src="_images/example_3_HUB_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>Short press one of the units (Power on).</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><img alt="_images/example_3_RC_001.png" src="_images/example_3_RC_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>Short press on the second units (Power on) within the Advertising period.
+No window- or range restriction.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/Change_Hub_Family_00xy_2.png" src="_images/Change_Hub_Family_00xy_2.png" />
+</td>
+<td><ul class="simple">
+<li><p>Units connected and the old common family (here yellow) used.</p></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="connection-example-4">
+<h3><span class="section-number">6.5.4. </span>Connection example 4:<a class="headerlink" href="#connection-example-4" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>Auto connection example 4 (“Large Network with more Families”):</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="2"><p>This example describes how to make a large network using 3 HUBs and 2 R/C’s named HUB1..HUB3 and RC1, RC2. The network will be
+configured with 3 different families (3 seperate addressed groups of functionality). All units placed within 0.25 meter (no RSSI
+filtering). In this example all units has been RESET (The persistent Network ID and Family has been erased).</p></td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/LargeNetworkHub1Rc1_001.png" src="_images/LargeNetworkHub1Rc1_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>Short press on HUB1 and RC1 within 1.5 sec. (Power on).</p></li>
+<li><p>The HUB1 connects to RC1 using “windowed” connection.</p></li>
+<li><p>Default family (green) automatically set on both.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><img alt="_images/LargeNetworkHub1Rc1_002.png" src="_images/LargeNetworkHub1Rc1_002.png" />
+</td>
+<td><ul class="simple">
+<li><p>The family is changed both to yellow family by short pressing the connection
+button on HUB1.</p></li>
+<li><p>Yellow Family is the next color when “scrolling” through the possible colors.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/LargeNetworkHub1Rc1_003.png" src="_images/LargeNetworkHub1Rc1_003.png" />
+</td>
+<td><ul class="simple">
+<li><p>The family is now changed to yellow on both units.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><img alt="_images/LargeNetworkHub1Rc1_004.png" src="_images/LargeNetworkHub1Rc1_004.png" />
+</td>
+<td><ul class="simple">
+<li><p>Short press on HUB2 (power on).</p></li>
+<li><p>Wait a second (to get out of windowed connection period).</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/2_Yellow_new_green.png" src="_images/2_Yellow_new_green.png" />
+</td>
+<td><ul class="simple">
+<li><p>We now add HUB2 by once again pressing the connection button on both HUB1 and HUB2
+i.e. overlapped pressing (Connection LED flashes with short white flashes in
+between the actual solid Family color on the connected unit).</p></li>
+<li><p>Buttons should be released after a couple of seconds.</p></li>
+<li><p>HUB2 will be set to lowest supported Family (Green).</p></li>
+<li><p>If the buttons pressed on HUB2 and RC1 (button pressed routed from the RC1 to the
+the unit with the Central Role (HUB1) will receive the button pressed information
+from RC1 in a BLE notification packet.</p></li>
+<li><p>REMARK: If RC1 is used to route the connection button presssed, HUB2 will become a
+member of the already connected yellow family. See <a class="reference internal" href="#auto-f"><span class="std std-ref">Family automatically assigned in the connection process</span></a> and below
+(connection of RC3) for more info.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><img alt="_images/HUB2_FROM_GREEN_TO_RED.png" src="_images/HUB2_FROM_GREEN_TO_RED.png" />
+</td>
+<td><ul class="simple">
+<li><p>The Family of HUB2 is changed to RED Family.</p></li>
+<li><p>This is done by short pressing the connection button on the HUB2 twice.</p></li>
+<li><p>The navigation to RED Family goes through Yellow color (Family).</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/HUB1_HUB_2_RC_1.png" src="_images/HUB1_HUB_2_RC_1.png" />
+</td>
+<td><ul class="simple">
+<li><p>The network now has 3 units: HUB1 (Yellow), HUB2(Red) and RC1(Yellow)</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><img alt="_images/example_4_RC2.png" src="_images/example_4_RC2.png" />
+</td>
+<td><ul class="simple">
+<li><p>Start adding a second RC (RC2) by short pressing the connection button on RC2
+(powerup).</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/Example_4_RC2_HUB_2_001.png" src="_images/Example_4_RC2_HUB_2_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>Now press both connection buttons on RC2 and HUB2 (overlapped connection press).</p></li>
+<li><p>Wait for connection - both having the same solid color.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><img alt="_images/Example_4_RC2_HUB_2_002.png" src="_images/Example_4_RC2_HUB_2_002.png" />
+</td>
+<td><ul class="simple">
+<li><p>RC2 will automatically be set to RED family (Family of HUB2).</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/4_unit_network_001.png" src="_images/4_unit_network_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>The Network now have a total of 4 units and 2 control paths (Yellow and Red).</p></li>
+<li><p>Both RCs can shift between the 2 pathes and the HUBs can be on separate families
+or both be on either Yellow or the Red family (control path). I.e. one R/C can
+control both HUBs in parallel.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><img alt="_images/example_4_RC3.png" src="_images/example_4_RC3.png" />
+</td>
+<td><ul class="simple">
+<li><p>Adding another R/C (Peripheral Unit).</p></li>
+<li><p>First power the new unit up by short pressing the green connection button</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/ex_4_RC2_RC3_001.png" src="_images/ex_4_RC2_RC3_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>Connect the newly powered up unit RC3 by making an overlapped press on both RC2
+and RC3.</p></li>
+<li><p>REMARK: The RC2 has the RED family, but the RC3 will be setup as a YELLOW family.
+The RC2 is only routing the button pressed (Connection request) while it is the
+HUB with the Central Role that assign the lowest family of the network to the new
+control type unit i.e. Yellow. See <a class="reference internal" href="#auto-f"><span class="std std-ref">Family automatically assigned in the connection process</span></a> for more info.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><img alt="_images/5_unit_network_001.png" src="_images/5_unit_network_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>The network is now populated with 3 R/Cs and 2 HUBs. 1 Yellow HUB, 2 Yellow R/Cs,
+1 Red HUB and 1 Red R/C.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/6_unit_HUB3_001.png" src="_images/6_unit_HUB3_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>Now adding a third HUB.</p></li>
+<li><p>Short press on HUB3 (power on).</p></li>
+<li><p>Wait a second (to get out of windowed connection period).</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><img alt="_images/6_unit_HUB3_002.png" src="_images/6_unit_HUB3_002.png" />
+</td>
+<td><ul class="simple">
+<li><p>We now add HUB3 by overlapped pressing by pressing the connection button on both
+the RC2 and HUB3 i.e. overlapped press (Connection LED flashes with short white
+flashes in between the actual solid Family color on the connected unit).</p></li>
+<li><p>Buttons should be released after a couple of seconds.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><img alt="_images/6_unit_network_001.png" src="_images/6_unit_network_001.png" />
+</td>
+<td><ul class="simple">
+<li><p>The network now has 3 HUBs (HUB1, HUB2, HUB3) and 3 R/Cs (RC1, RC2, RC3)</p></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="lwp-networks-using-a-smartdevice-computer">
+<h2><span class="section-number">6.6. </span>LWP networks using a SmartDevice/computer:<a class="headerlink" href="#lwp-networks-using-a-smartdevice-computer" title="Link to this heading"></a></h2>
+<section id="definition-of-network-using-smartdevice">
+<h3><span class="section-number">6.6.1. </span>Definition of network using SmartDevice:<a class="headerlink" href="#definition-of-network-using-smartdevice" title="Link to this heading"></a></h3>
+<p>When LWP units are connected in networks including a SmartDevice, the SmartDevice will always have the Central Role. I.e. the SmartDevice
+has the most computing power. The count of connected LWP units are only limited by the Operating System of the SmartDevice.</p>
+</section>
+<section id="simple-c-example-of-connection-to-a-smartdevice-running-windows-10">
+<h3><span class="section-number">6.6.2. </span>Simple C# example of connection to a SmartDevice running Windows 10:<a class="headerlink" href="#simple-c-example-of-connection-to-a-smartdevice-running-windows-10" title="Link to this heading"></a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the example of a simple connection we are using C#, but the connection methods for other
+platforms should follow the same sequence (methods should also be named something similar).
+The graphics reference in the following will all have logic names (intended to have ;-)).</p>
+</div>
+<p><strong>Some declaration:</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">BluetoothLEDevice</span> <span class="n">MyBleDevice</span> <span class="o">=</span> <span class="n">null</span><span class="p">;</span>
+
+<span class="n">string</span> <span class="n">LWP_SERVICE_UUID</span> <span class="o">=</span> <span class="s2">"00001623-1212-EFDE-1623-785FEABCD123"</span><span class="p">;</span>
+<span class="n">string</span> <span class="n">LWP_CHARACTERISTIC_UUID</span> <span class="o">=</span> <span class="s2">"00001624-1212-EFDE-1623-785FEABCD123"</span><span class="p">;</span>
+
+<span class="n">private</span> <span class="n">GattDeviceService</span> <span class="n">MyService</span> <span class="o">=</span> <span class="n">null</span><span class="p">;</span>
+<span class="n">private</span> <span class="n">GattCharacteristic</span> <span class="n">MyCharacteristic</span> <span class="o">=</span> <span class="n">null</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>Watcher and filtering:</strong></p>
+<p>To find advertising LWP units we will setup a Watcher. By using some filters, we can get rid of
+other (non-lwp) devices, devices outside our local range. Using filters the user-level will also
+be a bit more relaxed when we concentrate looking for a more specific Advertiser.</p>
+<p><strong>Starting detection of advertising LWP units:</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">BluetoothLEAdvertisementWatcher</span> <span class="n">MyWatcher</span> <span class="o">=</span> <span class="n">new</span> <span class="n">BluetoothLEAdvertisementWatcher</span><span class="p">();</span>
+
+    <span class="n">private</span> <span class="n">void</span> <span class="n">StartScanButton_Click</span><span class="p">(</span><span class="nb">object</span> <span class="n">sender</span><span class="p">,</span> <span class="n">RoutedEventArgs</span> <span class="n">e</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">MyWatcher</span> <span class="o">=</span> <span class="n">new</span> <span class="n">BluetoothLEAdvertisementWatcher</span><span class="p">();</span>
+        <span class="n">MyWatcher</span><span class="o">.</span><span class="n">ScanningMode</span> <span class="o">=</span> <span class="n">BluetoothLEScanningMode</span><span class="o">.</span><span class="n">Active</span><span class="p">;</span>
+        <span class="n">MyWatcher</span><span class="o">.</span><span class="n">SignalStrengthFilter</span> <span class="o">=</span> <span class="n">new</span> <span class="n">BluetoothSignalStrengthFilter</span>      <span class="o">//</span> <span class="n">We</span><span class="s1">'ll use RSSI filtering</span>
+        <span class="p">{</span>
+            <span class="n">InRangeThresholdInDBm</span> <span class="o">=</span> <span class="o">-</span><span class="mi">55</span><span class="p">,</span>                                        <span class="o">//</span> <span class="n">Accepted</span> <span class="n">threshold</span>
+            <span class="n">OutOfRangeThresholdInDBm</span> <span class="o">=</span> <span class="o">-</span><span class="mi">65</span><span class="p">,</span>                                     <span class="o">//</span> <span class="n">Don</span><span class="s1">'t care (too long distance)</span>
+            <span class="n">OutOfRangeTimeout</span> <span class="o">=</span> <span class="n">TimeSpan</span><span class="o">.</span><span class="n">FromSeconds</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>                        <span class="o">//</span> <span class="n">Threshold</span> <span class="k">for</span> <span class="s2">"lost connection"</span>
+            <span class="n">SamplingInterval</span> <span class="o">=</span> <span class="n">TimeSpan</span><span class="o">.</span><span class="n">FromSeconds</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+        <span class="p">};</span>
+
+        <span class="n">MyWatcher</span><span class="o">.</span><span class="n">Received</span> <span class="o">+=</span> <span class="n">OnWatcherOnReceived</span><span class="p">;</span>                              <span class="o">//</span> <span class="n">Callback</span>
+
+        <span class="n">MyWatcher</span><span class="o">.</span><span class="n">Start</span><span class="p">();</span>                                                      <span class="o">//</span> <span class="n">Start</span> <span class="n">listen</span> <span class="n">to</span> <span class="n">advertising</span> <span class="n">units</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Getting the basic stuff from the advertising packet (and response packet):</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>private void OnWatcherOnReceived(BluetoothLEAdvertisementWatcher w, BluetoothLEAdvertisementReceivedEventArgs a)
+{
+    WriteMyTextAsync(a);                                                    // Do some feedback etc.
+}
+
+private async void WriteMyTextAsync(BluetoothLEAdvertisementReceivedEventArgs a)
+{
+    await Windows.ApplicationModel.Core.CoreApplication.MainView.CoreWindow.Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal,
+            () =&gt;
+            {
+                if (a.Advertisement.LocalName != "")                        // We have an advertiser (response packet also received)
+                {
+                    LocalName.Text = a.Advertisement.LocalName;             // We extract (and display) the Local Name
+                    DeviceName = a.Advertisement.LocalName;                 // Later use
+                }
+                Rssi.Text = a.RawSignalStrengthInDBm.ToString();            // Show the RSSI value
+                BluetoothAddress = a.BluetoothAddress;                      // Get BT address (MAC)
+                Mac.Text = a.BluetoothAddress.ToString("X");                // Normalised display
+
+                //  int SUuidCnt = a.Advertisement.ServiceUuids.Count;      // Any? How many
+                //  var SUuids   = a.Advertisement.ServiceUuids();          // Get them if list needed
+
+                if (a.Advertisement.LocalName == "My Hub")                  // Our wanted device?
+                {
+                    MyWatcher.Stop();                                       // Stop the listener
+                    ConnectHost.IsEnabled = true;                           // Enable the connect button
+                }
+
+            });
+}
+</pre></div>
+</div>
+<p><strong>Connect and get the Service and Characteristic:</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">private</span> <span class="k">async</span> <span class="n">void</span> <span class="n">ConnectHost_Click</span><span class="p">(</span><span class="nb">object</span> <span class="n">sender</span><span class="p">,</span> <span class="n">RoutedEventArgs</span> <span class="n">e</span><span class="p">)</span>
+<span class="p">{</span>
+
+    <span class="n">MyBleDevice</span> <span class="o">=</span> <span class="k">await</span> <span class="n">BluetoothLEDevice</span><span class="o">.</span><span class="n">FromBluetoothAddressAsync</span><span class="p">(</span><span class="n">BluetoothAddress</span><span class="p">);</span>
+
+    <span class="o">//</span> <span class="n">DEBUG</span> <span class="n">use</span>
+    <span class="o">//</span> <span class="n">uint</span> <span class="n">Check</span> <span class="o">=</span> <span class="p">(</span><span class="n">uint</span><span class="p">)</span><span class="n">MyBleDevice</span><span class="o">.</span><span class="n">ConnectionStatus</span><span class="p">;</span>
+
+    <span class="o">//</span> <span class="n">SERVICE</span>
+    <span class="n">var</span> <span class="n">service</span> <span class="o">=</span> <span class="k">await</span> <span class="n">MyBleDevice</span><span class="o">.</span><span class="n">GetGattServicesAsync</span><span class="p">();</span>
+
+    <span class="o">//</span> <span class="n">Get</span> <span class="ow">and</span> <span class="nb">format</span> <span class="n">the</span> <span class="n">wanted</span> <span class="n">LWP</span> <span class="n">service</span> <span class="ow">and</span> <span class="n">characteristic</span>
+    <span class="n">Guid</span> <span class="n">MyServiceGuid</span> <span class="o">=</span> <span class="n">Guid</span><span class="o">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">LWP_SERVICE_UUID</span><span class="p">);</span>
+    <span class="n">Guid</span> <span class="n">CharacteristicGuid</span> <span class="o">=</span> <span class="n">Guid</span><span class="o">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">LWP_CHARACTERISTIC_UUID</span><span class="p">);</span>
+
+    <span class="o">//</span> <span class="n">Get</span> <span class="n">service</span>
+    <span class="n">GattDeviceServicesResult</span> <span class="n">serviceResult</span> <span class="o">=</span> <span class="k">await</span> <span class="n">MyBleDevice</span><span class="o">.</span><span class="n">GetGattServicesForUuidAsync</span><span class="p">(</span><span class="n">MyServiceGuid</span><span class="p">);</span>
+
+    <span class="n">GattCharacteristicsResult</span> <span class="n">characteristicResult</span><span class="p">;</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">serviceResult</span><span class="o">.</span><span class="n">Status</span> <span class="o">==</span> <span class="n">GattCommunicationStatus</span><span class="o">.</span><span class="n">Success</span><span class="p">)</span>            <span class="o">//</span> <span class="n">Service</span> <span class="n">found</span>
+    <span class="p">{</span>
+        <span class="n">MyService</span> <span class="o">=</span> <span class="n">serviceResult</span><span class="o">.</span><span class="n">Services</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>                              <span class="o">//</span> <span class="n">We</span> <span class="n">have</span> <span class="n">filtered</span><span class="p">,</span> <span class="n">so</span> <span class="n">it</span> <span class="n">should</span> <span class="n">be</span> <span class="n">the</span> <span class="n">one</span> <span class="ow">and</span> <span class="n">only</span> <span class="p">(</span><span class="n">OK</span> <span class="k">for</span> <span class="n">simple</span> <span class="n">test</span><span class="p">)</span>
+
+        <span class="o">//</span><span class="n">get</span> <span class="n">the</span> <span class="n">desired</span> <span class="n">characteristic</span>
+        <span class="n">characteristicResult</span> <span class="o">=</span> <span class="k">await</span> <span class="n">MyService</span><span class="o">.</span><span class="n">GetCharacteristicsForUuidAsync</span><span class="p">(</span><span class="n">CharacteristicGuid</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">characteristicResult</span><span class="o">.</span><span class="n">Status</span> <span class="o">==</span> <span class="n">GattCommunicationStatus</span><span class="o">.</span><span class="n">Success</span><span class="p">)</span> <span class="o">//</span> <span class="n">OK</span><span class="p">,</span> <span class="n">so</span> <span class="n">we</span><span class="s1">'ve the LWP char</span>
+        <span class="p">{</span>
+            <span class="n">MyCharacteristic</span> <span class="o">=</span> <span class="n">characteristicResult</span><span class="o">.</span><span class="n">Characteristics</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>     <span class="o">//</span> <span class="n">One</span> <span class="ow">and</span> <span class="n">only</span>
+            <span class="n">Notify</span><span class="o">.</span><span class="n">IsEnabled</span> <span class="o">=</span> <span class="n">true</span><span class="p">;</span>                                        <span class="o">//</span> <span class="n">Enable</span> <span class="n">the</span> <span class="n">notification</span><span class="o">-</span><span class="n">button</span><span class="o">.</span> <span class="n">When</span> <span class="n">pressed</span> <span class="n">the</span> <span class="n">LWP</span> <span class="n">device</span> <span class="n">will</span> <span class="n">start</span> <span class="n">sending</span> <span class="n">I</span><span class="o">/</span><span class="n">O</span>
+                                                                            <span class="o">//</span> <span class="n">attachment</span> <span class="n">packets</span> <span class="p">(</span><span class="n">see</span> <span class="n">below</span><span class="p">)</span><span class="o">.</span> <span class="n">I</span><span class="o">.</span><span class="n">e</span><span class="o">.</span> <span class="ow">not</span> <span class="n">value</span> <span class="n">packets</span><span class="o">.</span> <span class="n">To</span> <span class="n">receive</span> <span class="n">value</span> <span class="n">data</span><span class="p">,</span> <span class="n">the</span>
+                                                                            <span class="o">//</span> <span class="n">SetUp</span> <span class="n">of</span> <span class="n">Single</span> <span class="p">(</span><span class="ow">or</span> <span class="n">Combined</span><span class="p">)</span> <span class="n">sensor</span> <span class="n">should</span> <span class="n">be</span> <span class="n">issued</span> <span class="k">with</span> <span class="n">the</span> <span class="n">Notification</span> <span class="n">enable</span> <span class="k">for</span>
+                                                                            <span class="o">//</span> <span class="n">this</span> <span class="n">very</span> <span class="n">sensor</span> <span class="p">(</span><span class="n">port</span><span class="p">)</span><span class="o">.</span>
+                                                                            <span class="o">//</span> <span class="n">See</span> <span class="n">the</span> <span class="n">button</span> <span class="n">pressed</span> <span class="n">handler</span> <span class="n">below</span> <span class="p">(</span><span class="n">Enabling</span> <span class="n">the</span> <span class="n">OS</span> <span class="n">notification</span><span class="p">)</span><span class="o">.</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">private</span> <span class="k">async</span> <span class="n">void</span> <span class="n">Notify_Click</span><span class="p">(</span><span class="nb">object</span> <span class="n">sender</span><span class="p">,</span> <span class="n">RoutedEventArgs</span> <span class="n">e</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="o">//</span> <span class="n">Notify</span><span class="o">-</span><span class="n">button</span> <span class="n">handler</span>
+        <span class="o">//</span> <span class="n">subscribe</span> <span class="n">to</span> <span class="n">the</span> <span class="n">Value</span> <span class="n">characteristic</span><span class="s1">'s notification</span>
+
+        <span class="n">MyCharacteristic</span><span class="o">.</span><span class="n">ValueChanged</span> <span class="o">+=</span> <span class="n">MyCharacteristic_ValueChanged</span><span class="p">;</span>
+
+        <span class="n">GattCommunicationStatus</span> <span class="n">stat</span> <span class="o">=</span> <span class="k">await</span> <span class="n">MyCharacteristic</span><span class="o">.</span><span class="n">WriteClientCharacteristicConfigurationDescriptorAsync</span><span class="p">(</span>
+        <span class="n">GattClientCharacteristicConfigurationDescriptorValue</span><span class="o">.</span><span class="n">Notify</span><span class="p">);</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Attached IO example:</strong></p>
+<p>The bytes shown below is an IO attached packet from the HUB. Here it is the device 0x17 (HUB UI Light (RGB))
+attached to port ID 0x32. The packet is received as a Notification Packet on the LWP characteristic.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span><span class="n">F</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">04</span><span class="o">-</span><span class="mi">32</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">17</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">10</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">10</span>
+</pre></div>
+</div>
+<p><strong>Transmission example:</strong></p>
+<p>The example starts to deliver PWM at the Port “PortId” with a set level of PwrAsByte.
+The bytes are send through (written to) the LWP characteristic.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">private</span> <span class="k">async</span> <span class="n">void</span> <span class="n">ButtonPwr_Click</span><span class="p">(</span><span class="nb">object</span> <span class="n">sender</span><span class="p">,</span> <span class="n">RoutedEventArgs</span> <span class="n">e</span><span class="p">)</span>
+<span class="p">{</span>
+
+    <span class="n">byte</span> <span class="n">PwrAsByte</span> <span class="o">=</span> <span class="n">Convert</span><span class="o">.</span><span class="n">ToByte</span><span class="p">(</span><span class="n">StartPower1</span><span class="o">.</span><span class="n">Text</span><span class="p">);</span>
+
+    <span class="n">byte</span><span class="p">[]</span> <span class="n">tx_buffer</span> <span class="o">=</span> <span class="p">{</span> <span class="mh">0x08</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x81</span><span class="p">,</span> <span class="n">PortId</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x51</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="n">PwrAsByte</span> <span class="p">};</span>
+
+    <span class="k">await</span> <span class="n">MyCharacteristic</span><span class="o">.</span><span class="n">WriteValueAsync</span><span class="p">(</span><span class="n">tx_buffer</span><span class="o">.</span><span class="n">AsBuffer</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="sequence-diagrams">
+<h2><span class="section-number">6.7. </span>Sequence Diagrams<a class="headerlink" href="#sequence-diagrams" title="Link to this heading"></a></h2>
+<section id="connection-info">
+<h3><span class="section-number">6.7.1. </span>Connection Info<a class="headerlink" href="#connection-info" title="Link to this heading"></a></h3>
+<img alt="_images/5.3.1.png" src="_images/5.3.1.png" />
+</section>
+<section id="combined-mode">
+<h3><span class="section-number">6.7.2. </span>Combined Mode<a class="headerlink" href="#combined-mode" title="Link to this heading"></a></h3>
+<img alt="_images/5.3.2.png" src="_images/5.3.2.png" />
+</section>
+<section id="port-synchronization">
+<h3><span class="section-number">6.7.3. </span>Port Synchronization<a class="headerlink" href="#port-synchronization" title="Link to this heading"></a></h3>
+<img alt="_images/5.4.png" src="_images/5.4.png" />
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="5-Boot_loader.html" class="btn btn-neutral float-left" title="5. LEGO Bluetooth Hub Boot Loader Service" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2018-2026, LEGO System A/S.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
