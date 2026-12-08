@@ -1,0 +1,245 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Introduction &mdash; LEGO Wireless Protocol 3.1.00 Doc v3.1.00 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=bb2b4870" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=33b520c9"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Advertising" href="2-Advertising.html" />
+    <link rel="prev" title="Welcome to LEGO Wireless Protocol 3.1.00 documentation!" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            LEGO Wireless Protocol 3.1.00
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#glossary">1.1. Glossary</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="2-Advertising.html">2. Advertising</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3-GATT.html">3. LEGO Specific GATT Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4-Buffering.html">4. Buffering State Machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5-Boot_loader.html">5. LEGO Bluetooth Hub Boot Loader Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6-Appendix.html">6. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">LEGO Wireless Protocol 3.1.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>Introduction</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="introduction">
+<h1><span class="section-number">1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h1>
+<p>The LEGO Bluetooth 3.X Hub Profile consists of a single Bluetooth LE GATT
+service. The service allows users to read info about the LEGO Hub (name,
+battery level, etc.) and to interact with any sensors and motors connected
+to it.</p>
+<p>For more details on Bluetooth LE GATT, visit &lt;<a class="reference external" href="https://www.bluetooth.org">https://www.bluetooth.org</a>&gt;.</p>
+<section id="glossary">
+<h2><span class="section-number">1.1. </span>Glossary<a class="headerlink" href="#glossary" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Brake</p></td>
+<td><p>When the motor is shorted through the motordriver.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Central</p></td>
+<td><p>A LEGO BLE H/W only Network will always have 1 Central
+and a number of Peripherals. If a Smart Device (e.g. an
+iPad) is used, this will always have the Central role.</p></td>
+</tr>
+<tr class="row-even"><td><p>Client</p></td>
+<td><p>NOT USED! No real client/server connection.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Coast</p></td>
+<td><p>Another word for a free running motor (float)</p></td>
+</tr>
+<tr class="row-even"><td><p>Combined Mode</p></td>
+<td><p>Indicates whether the Modes of a given Port can be used
+as a group to get mutliple values at once</p></td>
+</tr>
+<tr class="row-odd"><td><p>CombinedSensor</p></td>
+<td><p>A sensor able to have more Mode/Dataset combinations.
+e.g. the LPF2 Vision Sensor</p></td>
+</tr>
+<tr class="row-even"><td><p>Dataset</p></td>
+<td><p>Dataset represents a portion of sensor output in a given
+mode. e.g. RGB sensor has 3 Datasets - one each for RGB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Device</p></td>
+<td><p>NOT USED! Ambiguous meaning</p></td>
+</tr>
+<tr class="row-even"><td><p>Down(stream)</p></td>
+<td><p>Message from the SDK/RC to a hub</p></td>
+</tr>
+<tr class="row-odd"><td><p>Drift</p></td>
+<td><p>Another word for a free running motor (float)</p></td>
+</tr>
+<tr class="row-even"><td><p>Drive</p></td>
+<td><p>Another word for 2 syncronized/regulated motors</p></td>
+</tr>
+<tr class="row-odd"><td><p>Drive Base</p></td>
+<td><p>An intelligent Brick with 2 built in synchronized motors</p></td>
+</tr>
+<tr class="row-even"><td><p>Float</p></td>
+<td><p>Another word for an inactive port. I.e. NO power power
+supplied to a motor (high impedance).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hold</p></td>
+<td><p>When the motor is stopped (no rotation/movement), the
+driver actively holds this position</p></td>
+</tr>
+<tr class="row-even"><td><p>Hub</p></td>
+<td><p>A LEGO Bluetooth LE compatible Hub</p></td>
+</tr>
+<tr class="row-odd"><td><p>LPF2 Device</p></td>
+<td><p>Physical or Virtual sensor/actuator connected to a Hub</p></td>
+</tr>
+<tr class="row-even"><td><p>Master</p></td>
+<td><p>NOT USED! Can be mixed up with the Central/ Peripheral
+role, so NOT used. Misused even in some H/W datasheets</p></td>
+</tr>
+<tr class="row-odd"><td><p>Max-Power</p></td>
+<td><p>Max-Power describes the upper power limit for speed
+commands. Max-Power sets the maximum power that the
+regulation is allowed to use while trying to maintain a
+certain speed.</p></td>
+</tr>
+<tr class="row-even"><td><p>Mode</p></td>
+<td><p>A Mode is a Port feature, allowing the Port to operate in
+different ways.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peripheral</p></td>
+<td><p>LEGO hub connected to a Central Role hub or Smart Device</p></td>
+</tr>
+<tr class="row-even"><td><p>Power</p></td>
+<td><p>Is the word used when applying power to an output port
+(e.g. a motor). Power is different from Speed, in that it
+is unregulated, and thereby only sets the PWM Duty Cycle
+for the output. All LPF2 motors and hubs support power
+commands.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Server</p></td>
+<td><p>NOT USED! No real client/server connection.</p></td>
+</tr>
+<tr class="row-even"><td><p>Slave</p></td>
+<td><p>NOT USED! Can be mixed up with the Central/ Peripheral
+role, so NOT used.Misused even in some H/W datasheets.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Speed</p></td>
+<td><p>Is the word used when applying speed to an output
+(normally a tacho-motor). Speed is regulated, which means
+that the hub will control the power to the motor and
+hence it can maintain a given speed.</p></td>
+</tr>
+<tr class="row-even"><td><p>Steering</p></td>
+<td><p>Another word for regulated/synchronized motors.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Synchronization</p></td>
+<td><p>The act of joining two Ports into a Virtual Port.
+e.g. The 2 internal motors of a drivebase.</p></td>
+</tr>
+<tr class="row-even"><td><p>Up(stream)</p></td>
+<td><p>Message from a hub to the SDK/RC</p></td>
+</tr>
+<tr class="row-odd"><td><p>Virtual Port</p></td>
+<td><p>Port resulting from synchronizing two Ports</p></td>
+</tr>
+<tr class="row-even"><td><p>Virtual Sensor</p></td>
+<td><p>A sensor delivering the (logical) average of two sensors.
+e.g A virtual sensor representing the average tacho
+counts from 2 synchronized motors (acting as a
+drivebase).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Welcome to LEGO Wireless Protocol 3.1.00 documentation!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="2-Advertising.html" class="btn btn-neutral float-right" title="2. Advertising" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2018-2026, LEGO System A/S.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

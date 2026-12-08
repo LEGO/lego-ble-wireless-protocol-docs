@@ -1,0 +1,460 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Advertising &mdash; LEGO Wireless Protocol 3.1.00 Doc v3.1.00 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=bb2b4870" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=33b520c9"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="3. LEGO Specific GATT Service" href="3-GATT.html" />
+    <link rel="prev" title="1. Introduction" href="1-Introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            LEGO Wireless Protocol 3.1.00
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="1-Introduction.html">1. Introduction</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. Advertising</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-manufacturer-data">2.1. The Manufacturer Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#system-type-and-device-number">2.2. System Type and Device Number</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#device-capabilities-hub-kind">2.3. Device Capabilities (Hub Kind)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#last-network-id">2.4. Last Network ID</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#status">2.5. Status</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#request-window">2.5.1. Request Window</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#future-option-byte-s">2.6. Future Option Byte(s)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="3-GATT.html">3. LEGO Specific GATT Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4-Buffering.html">4. Buffering State Machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5-Boot_loader.html">5. LEGO Bluetooth Hub Boot Loader Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6-Appendix.html">6. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">LEGO Wireless Protocol 3.1.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2. </span>Advertising</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="advertising">
+<h1><span class="section-number">2. </span>Advertising<a class="headerlink" href="#advertising" title="Link to this heading"></a></h1>
+<p>When in Advertising mode, a LEGO BLE compatible device fills in the message
+with its friendly name (as described in Properties) along with up to n
+sequential bytes of Manufacturer Data.</p>
+<section id="the-manufacturer-data">
+<span id="xff-dat"></span><h2><span class="section-number">2.1. </span>The Manufacturer Data<a class="headerlink" href="#the-manufacturer-data" title="Link to this heading"></a></h2>
+<p>The Manufacturer data section (0xFF) is filled in according to the table below:</p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head" colspan="6"><p>Manufacturer Data</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Name</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+<td><p><strong>Offset</strong></p></td>
+<td><p><strong>Format</strong></p></td>
+<td><p><strong>Min</strong></p></td>
+<td><p><strong>Max</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Length</p></td>
+<td><p>Length of data</p></td>
+<td><p>0</p></td>
+<td><p>UINT8</p></td>
+<td><p>0x09</p></td>
+<td><p>0x09</p></td>
+</tr>
+<tr class="row-even"><td><p>Data Type Name</p></td>
+<td><p>Manufacturer specific data to follow</p></td>
+<td><p>1</p></td>
+<td><p>UINT8</p></td>
+<td><p>0xFF</p></td>
+<td><p>0xFF</p></td>
+</tr>
+<tr class="row-odd"><td><p>Manufacturer ID</p></td>
+<td><p>Manufacturer identifier</p></td>
+<td><p>2</p></td>
+<td><p>UINT16</p></td>
+<td><p>0x0397</p></td>
+<td><p>0x0397</p></td>
+</tr>
+<tr class="row-even"><td><p>Button State</p></td>
+<td><p>Reflects the state of the device button</p></td>
+<td><p>4</p></td>
+<td><p>UINT8</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>System Type and Device Number</p></td>
+<td><p>Identifies the system type of the Hub</p></td>
+<td><p>5</p></td>
+<td><p>UINT8</p></td>
+<td><p>0x00</p></td>
+<td><p>0xFF</p></td>
+</tr>
+<tr class="row-even"><td><p>Device Capabilities</p></td>
+<td><p>Describes the capabilities of the device</p></td>
+<td><p>6</p></td>
+<td><p>UINT8</p></td>
+<td><p>0x01</p></td>
+<td><p>0xFF</p></td>
+</tr>
+<tr class="row-odd"><td><p>Last network</p></td>
+<td><p>Network ID of the last network</p></td>
+<td><p>7</p></td>
+<td><p>UINT8</p></td>
+<td><p>0</p></td>
+<td><p>255</p></td>
+</tr>
+<tr class="row-even"><td><p>Status</p></td>
+<td><p>Actual status</p></td>
+<td><p>8</p></td>
+<td><p>UINT8</p></td>
+<td><p>0</p></td>
+<td><p>255</p></td>
+</tr>
+<tr class="row-odd"><td><p>Option</p></td>
+<td><p>Future use</p></td>
+<td><p>9</p></td>
+<td><p>UINT8</p></td>
+<td><p>0</p></td>
+<td><p>255</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</section>
+<section id="system-type-and-device-number">
+<span id="sys-typ"></span><h2><span class="section-number">2.2. </span>System Type and Device Number<a class="headerlink" href="#system-type-and-device-number" title="Link to this heading"></a></h2>
+<p>Encoded as 2 bit-fields in one byte <code class="docutils literal notranslate"><span class="pre">SSS</span> <span class="pre">DDDDD</span></code></p>
+<p>The System Type contained in the leftmost bits is interpreted as:</p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">SSS</span></code></p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>000</p></td>
+<td><p>LEGO WeDo 2.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>001</p></td>
+<td><p>LEGO DUPLO</p></td>
+</tr>
+<tr class="row-even"><td><p>010</p></td>
+<td><p>LEGO System</p></td>
+</tr>
+<tr class="row-odd"><td><p>011</p></td>
+<td><p>LEGO SMART Play</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>LEGO Technic</p></td>
+</tr>
+<tr class="row-odd"><td><p>101</p></td>
+<td><p>LEGO Technic</p></td>
+</tr>
+<tr class="row-even"><td><p>110</p></td>
+<td><p>Non LPF</p></td>
+</tr>
+<tr class="row-odd"><td><p>111</p></td>
+<td><p>Other 3’rd Party</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>The Device Number in the rightmost bits represents the unique identifier
+for a product within a System Type. The currently available LEGO BLE
+compatible devices are:</p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">SSS</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">DDDDD</span></code></p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>000</p></td>
+<td><p>00000</p></td>
+<td><p>WeDo Hub</p></td>
+</tr>
+<tr class="row-odd"><td><p>001</p></td>
+<td><p>00000</p></td>
+<td><p>Duplo Train 2018</p></td>
+</tr>
+<tr class="row-even"><td><p>001</p></td>
+<td><p>00000</p></td>
+<td><p>Duplo Train 2024</p></td>
+</tr>
+<tr class="row-odd"><td><p>010</p></td>
+<td><p>00000</p></td>
+<td><p>Boost Hub</p></td>
+</tr>
+<tr class="row-even"><td><p>010</p></td>
+<td><p>00001</p></td>
+<td><p>2 Port Hub</p></td>
+</tr>
+<tr class="row-odd"><td><p>010</p></td>
+<td><p>00010</p></td>
+<td><p>2 Port Handset</p></td>
+</tr>
+<tr class="row-even"><td><p>010</p></td>
+<td><p>00011</p></td>
+<td><p>LEGO Mario</p></td>
+</tr>
+<tr class="row-odd"><td><p>010</p></td>
+<td><p>00100</p></td>
+<td><p>LEGO Luigi</p></td>
+</tr>
+<tr class="row-even"><td><p>010</p></td>
+<td><p>00101</p></td>
+<td><p>LEGO Peach</p></td>
+</tr>
+<tr class="row-odd"><td><p>011</p></td>
+<td><p>00000</p></td>
+<td><p>LEGO SMART Brick</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>00000</p></td>
+<td><p>Technic Hub</p></td>
+</tr>
+<tr class="row-odd"><td><p>100</p></td>
+<td><p>00001</p></td>
+<td><p>SPIKE Prime</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>00010</p></td>
+<td><p>MINDSTORMS</p></td>
+</tr>
+<tr class="row-odd"><td><p>100</p></td>
+<td><p>00011</p></td>
+<td><p>SPIKE Essential</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>00100</p></td>
+<td><p>Technic Move Hub</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</section>
+<section id="device-capabilities-hub-kind">
+<span id="hub-knd"></span><h2><span class="section-number">2.3. </span>Device Capabilities (Hub Kind)<a class="headerlink" href="#device-capabilities-hub-kind" title="Link to this heading"></a></h2>
+<p>Encoded as a bit-field <code class="docutils literal notranslate"><span class="pre">CCCC</span> <span class="pre">CCCC</span></code></p>
+<p>A LEGO BLE compatible device has capabilities, but not all devices have the
+same capabilities.</p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">CCCC</span> <span class="pre">CCCC</span></code></p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0000 0001</p></td>
+<td><p>Supports Central Role</p></td>
+</tr>
+<tr class="row-odd"><td><p>0000 0010</p></td>
+<td><p>Supports Peripheral Role</p></td>
+</tr>
+<tr class="row-even"><td><p>0000 0100</p></td>
+<td><p>Supports LPF2 devices (H/W connectors)</p></td>
+</tr>
+<tr class="row-odd"><td><p>0000 1000</p></td>
+<td><p>Act as a Remote Controller (R/C)</p></td>
+</tr>
+<tr class="row-even"><td><p>0001 0000</p></td>
+<td><p>TBD</p></td>
+</tr>
+<tr class="row-odd"><td><p>0010 0000</p></td>
+<td><p>TBD</p></td>
+</tr>
+<tr class="row-even"><td><p>0100 0000</p></td>
+<td><p>TBD</p></td>
+</tr>
+<tr class="row-odd"><td><p>1000 0000</p></td>
+<td><p>TBD</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</section>
+<section id="last-network-id">
+<span id="lst-net"></span><h2><span class="section-number">2.4. </span>Last Network ID<a class="headerlink" href="#last-network-id" title="Link to this heading"></a></h2>
+<p>The Last Network ID is used in the LEGO BLE device pairing process.</p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>000:</p></td>
+<td><p>NONE (unknown)</p></td>
+</tr>
+<tr class="row-even"><td><p>001..250:</p></td>
+<td><p>The ID’s used for “Last Connection” Network ID’s. Used in H/W network “auto connect”</p></td>
+</tr>
+<tr class="row-odd"><td><p>251:</p></td>
+<td><p>DEFAULT 1, Locked</p></td>
+</tr>
+<tr class="row-even"><td><p>252:</p></td>
+<td><p>DEFAULT 2, NOT Locked</p></td>
+</tr>
+<tr class="row-odd"><td><p>253:</p></td>
+<td><p>DEFAULT 3, RSSI Dependent</p></td>
+</tr>
+<tr class="row-even"><td><p>254:</p></td>
+<td><p>DEFAULT 4, DISABLE H/W Network</p></td>
+</tr>
+<tr class="row-odd"><td><p>255:</p></td>
+<td><p>DON’T CARE - NOT Implemented</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</section>
+<section id="status">
+<h2><span class="section-number">2.5. </span>Status<a class="headerlink" href="#status" title="Link to this heading"></a></h2>
+<p>Encoded as a bit-field <code class="docutils literal notranslate"><span class="pre">SSSS</span> <span class="pre">SSSS</span></code></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">SSSS</span> <span class="pre">SSSS</span></code></p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0000 0001</p></td>
+<td><p>“I can be Peripheral”</p></td>
+</tr>
+<tr class="row-odd"><td><p>0000 0010</p></td>
+<td><p>“I can be Central”</p></td>
+</tr>
+<tr class="row-even"><td><p>0000 0100</p></td>
+<td><p>TBD</p></td>
+</tr>
+<tr class="row-odd"><td><p>0000 1000</p></td>
+<td><p>TBD</p></td>
+</tr>
+<tr class="row-even"><td><p>0001 0000</p></td>
+<td><p>TBD</p></td>
+</tr>
+<tr class="row-odd"><td><p>0010 0000</p></td>
+<td><p>“Request Window” A stretching of the
+Button Pressed (Adding 1 sec. after
+release) [part of connection process].
+See <a class="reference internal" href="#req-window"><span class="std std-ref">Request Window</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>0100 0000</p></td>
+<td><p>“Request Connect”. Hardcoded request
+(i.e. CONSTANT flag)</p></td>
+</tr>
+<tr class="row-odd"><td><p>1000 0000</p></td>
+<td><p>TBD</p></td>
+</tr>
+</tbody>
+</table>
+<section id="request-window">
+<span id="req-window"></span><h3><span class="section-number">2.5.1. </span>Request Window<a class="headerlink" href="#request-window" title="Link to this heading"></a></h3>
+<p>The “Connect from poweron” will be delayed, as long as the user holds down the connection button. On the central, the button
+pressed from powerup is also used for detecting “Go into bootloader mode” or “The clear last connection table”. This is why
+the connection request on the central is measured/sampled from the button release. The pulse-stretching bit will be held set
+for 1000 mS. after the release of the Connection Button.
+For more information about userinterface see the LPF2 Platforms document.</p>
+</section>
+</section>
+<section id="future-option-byte-s">
+<h2><span class="section-number">2.6. </span>Future Option Byte(s)<a class="headerlink" href="#future-option-byte-s" title="Link to this heading"></a></h2>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>000..255:</p></td>
+<td><p>TBD</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="1-Introduction.html" class="btn btn-neutral float-left" title="1. Introduction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="3-GATT.html" class="btn btn-neutral float-right" title="3. LEGO Specific GATT Service" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2018-2026, LEGO System A/S.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
